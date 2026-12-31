@@ -1,11 +1,1 @@
-const svgNS="http://www.w3.org/2000/svg", g=document.getElementById("flowers"), heart=document.getElementById("heart");
-const path=document.querySelector(".organ"), len=path.getTotalLength();
-function flower(x,y,s=1,i=0){
-  const f=document.createElementNS(svgNS,"g"); f.classList.add("flower"); f.style.animationDelay=(i%13)*-0.17+"s"; f.setAttribute("transform",`translate(${x} ${y}) scale(${s})`);
-  for(let k=0;k<5;k++){const p=document.createElementNS(svgNS,"ellipse");p.setAttribute("class","petal "+(i%4===0?"alt":""));p.setAttribute("cx",0);p.setAttribute("cy",-7);p.setAttribute("rx",5.5);p.setAttribute("ry",10);p.setAttribute("transform",`rotate(${k*72})`);f.appendChild(p)}
-  const c=document.createElementNS(svgNS,"circle");c.setAttribute("class","center");c.setAttribute("r",4.2);f.appendChild(c);g.appendChild(f);
-}
-for(let i=0;i<260;i++){const p=path.getPointAtLength((i/260)*len);flower(p.x+(Math.random()-.5)*13,p.y+(Math.random()-.5)*13,.48+Math.random()*.34,i)}
-for(let i=0;i<150;i++){const x=220+Math.random()*460,y=260+Math.random()*420;const inside=((x-450)**2/300**2+(y-470)**2/280**2<1);if(inside)flower(x,y,.38+Math.random()*.25,i+300)}
-const anatomy=document.getElementById("anatomy"); anatomy.classList.add("pulse");
-heart.addEventListener("pointerdown",()=>{anatomy.classList.remove("pulse");void anatomy.offsetWidth;anatomy.classList.add("pulse")});
+const NS="http://www.w3.org/2000/svg";const group=document.getElementById("flowers");const clip=document.querySelector("#heartClip path");const L=clip.getTotalLength();function makeFlower(x,y,s,i){const f=document.createElementNS(NS,"g");f.classList.add("flower");f.style.animationDelay=`${-(i%20)*.11}s`;f.setAttribute("transform",`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(2)})`);for(let k=0;k<6;k++){const p=document.createElementNS(NS,"ellipse");p.setAttribute("class","petal"+(i%7===0?" alt":""));p.setAttribute("cx","0");p.setAttribute("cy","-8");p.setAttribute("rx","6");p.setAttribute("ry","11");p.setAttribute("transform",`rotate(${k*60})`);f.appendChild(p)}const c=document.createElementNS(NS,"circle");c.setAttribute("class","center");c.setAttribute("r","4.4");f.appendChild(c);group.appendChild(f)}for(let i=0;i<330;i++){const p=clip.getPointAtLength((i/330)*L);makeFlower(p.x+(Math.random()-.5)*15,p.y+(Math.random()-.5)*15,.48+Math.random()*.34,i)}for(let i=0;i<190;i++){const a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random())*.93,x=500+260*r*Math.cos(a),y=495+290*r*Math.sin(a);makeFlower(x,y,.34+Math.random()*.25,i+400)}
