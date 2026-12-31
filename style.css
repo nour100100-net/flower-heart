@@ -1,1 +1,14 @@
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{background:#070208;color:#fff;font-family:Georgia,serif}#app{position:relative;width:100%;height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 48%,#350914 0,#13030a 38%,#050106 75%)}.vignette{position:absolute;inset:-20%;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.55) 78%,#000 100%);z-index:3}#heartSvg{width:min(96vw,980px);height:min(96vw,980px);max-height:88dvh;overflow:visible;transform-origin:center;animation:heartbeat 1.12s cubic-bezier(.35,.05,.2,1) infinite;filter:drop-shadow(0 0 24px rgba(255,25,65,.25));touch-action:manipulation}.caption{position:absolute;bottom:4.5%;left:50%;transform:translateX(-50%);font-size:clamp(11px,2.5vw,17px);letter-spacing:.35em;color:#e99aa7;text-shadow:0 0 12px #e52d50;z-index:5;white-space:nowrap}.pulse-dot{position:absolute;bottom:3%;width:5px;height:5px;border-radius:50%;background:#ff5a72;box-shadow:0 0 15px 5px #d31d40;animation:dot 1.12s infinite;z-index:5}@keyframes heartbeat{0%,100%{transform:scale(1)}8%{transform:scale(1.035)}16%{transform:scale(1)}28%{transform:scale(1.018)}42%{transform:scale(1)}}@keyframes dot{0%,100%{opacity:.45;transform:scale(.8)}10%{opacity:1;transform:scale(1.8)}22%{opacity:.45;transform:scale(1)}30%{opacity:.9;transform:scale(1.4)}45%{opacity:.45;transform:scale(1)}@media(prefers-reduced-motion:reduce){#heartSvg,.pulse-dot{animation:none}}
+
+/* Bootstrap-compatible responsive breakpoints */
+:root{--bs-xs:0;--bs-sm:576px;--bs-md:768px;--bs-lg:992px;--bs-xl:1200px;--bs-xxl:1400px}
+#app{min-width:320px}
+#heartSvg{width:clamp(280px,88vw,980px);height:auto;aspect-ratio:1/1}
+@media (min-width:576px){#heartSvg{width:min(82vw,620px)}.caption{bottom:3.5%}}
+@media (min-width:768px){#heartSvg{width:min(76vw,720px)}.caption{font-size:15px}}
+@media (min-width:992px){#heartSvg{width:min(72vw,800px)}.caption{bottom:3%}}
+@media (min-width:1200px){#heartSvg{width:min(68vw,880px)}}
+@media (min-width:1400px){#heartSvg{width:min(64vw,980px)}}
+@media (max-width:575.98px){#app{padding:0 12px}.caption{max-width:92vw;overflow:hidden;text-overflow:ellipsis;letter-spacing:.22em}.pulse-dot{bottom:2.5%}}
+@media (max-height:600px) and (orientation:landscape){#heartSvg{width:min(72vh,650px);height:min(72vh,650px)}.caption{bottom:2%}}
+@media (prefers-reduced-motion:reduce){#heartSvg,.pulse-dot{animation:none}}
