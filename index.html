@@ -3,36 +3,41 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Flower Heart — Anatomical</title>
+<title>Flower Heart</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main class="scene" aria-label="قلب تشريحي مكوّن من زهور صغيرة">
-  <svg id="heart" viewBox="0 0 900 900" role="img" aria-label="قلب بشري تشريحي مرسوم بزهور صغيرة">
+<main class="stage" aria-label="قلب بشري من الزهور">
+  <svg class="heart-svg" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
     <defs>
-      <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-      <radialGradient id="petal"><stop offset="0" stop-color="#fff7fb"/><stop offset=".45" stop-color="#ffb7d2"/><stop offset="1" stop-color="#c92f70"/></radialGradient>
-      <radialGradient id="petal2"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#ff8db8"/><stop offset="1" stop-color="#9c174e"/></radialGradient>
-      <linearGradient id="vessel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff7aa9"/><stop offset=".5" stop-color="#b51f58"/><stop offset="1" stop-color="#6d1239"/></linearGradient>
+      <radialGradient id="deep" cx="46%" cy="43%" r="62%">
+        <stop offset="0" stop-color="#f66f9d"/><stop offset=".48" stop-color="#bd285f"/>
+        <stop offset="1" stop-color="#4d0d29"/>
+      </radialGradient>
+      <radialGradient id="rose"><stop offset="0" stop-color="#fff3f8"/><stop offset=".28" stop-color="#ffb0cc"/><stop offset=".72" stop-color="#e45186"/><stop offset="1" stop-color="#7f123e"/></radialGradient>
+      <radialGradient id="rose2"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#ffd0df"/><stop offset=".7" stop-color="#f06a9b"/><stop offset="1" stop-color="#a51d55"/></radialGradient>
+      <filter id="soft"><feGaussianBlur stdDeviation="2.8"/></filter>
+      <filter id="shadow"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-opacity=".55"/></filter>
       <clipPath id="heartClip">
-        <path d="M452 785 C421 758 257 638 190 522 C119 399 144 247 252 207 C333 177 398 211 450 277 C502 211 567 177 648 207 C756 247 781 399 710 522 C643 638 479 758 452 785Z"/>
+        <path d="M500 882 C462 846 242 681 170 512 C91 326 178 150 354 151 C428 152 477 192 500 253 C523 192 572 152 646 151 C822 150 909 326 830 512 C758 681 538 846 500 882Z"/>
       </clipPath>
     </defs>
-    <g id="anatomy" filter="url(#glow)">
-      <path class="organ" d="M452 785 C421 758 257 638 190 522 C119 399 144 247 252 207 C333 177 398 211 450 277 C502 211 567 177 648 207 C756 247 781 399 710 522 C643 638 479 758 452 785Z"/>
-      <path class="septum" d="M453 315 C447 399 444 500 450 681"/>
-      <path class="vessel vein" d="M450 278 C449 222 447 159 458 91 C463 61 486 48 506 61 C522 72 516 99 506 123 C488 167 484 225 482 282"/>
-      <path class="vessel artery" d="M471 291 C485 234 512 190 548 157 C578 130 603 137 609 158 C613 177 591 191 575 204 C539 233 522 269 516 318"/>
-      <path class="vessel artery" d="M503 214 C528 181 551 162 577 145"/>
-      <path class="vessel vein" d="M393 277 C366 231 335 207 309 188 C287 172 275 150 288 136 C301 122 322 133 340 148 C380 181 410 221 427 270"/>
-      <path class="coronary" d="M249 337 C310 302 373 326 417 369 C453 405 493 404 547 367 C592 337 644 337 688 367"/>
-      <path class="coronary" d="M450 365 C415 424 405 486 420 557 C429 600 439 639 452 681"/>
-      <path class="coronary" d="M452 365 C493 424 507 483 493 547 C484 589 468 635 452 681"/>
+    <g class="heartbeat">
+      <path class="base" filter="url(#shadow)" d="M500 882 C462 846 242 681 170 512 C91 326 178 150 354 151 C428 152 477 192 500 253 C523 192 572 152 646 151 C822 150 909 326 830 512 C758 681 538 846 500 882Z"/>
+      <g id="flowers" clip-path="url(#heartClip)"></g>
+      <g class="anatomy-lines">
+        <path d="M500 287 C486 397 484 532 500 710"/>
+        <path d="M273 370 C352 326 427 363 500 429 C573 363 648 326 727 370"/>
+        <path d="M500 428 C450 493 442 581 466 671"/>
+        <path d="M500 428 C550 493 558 581 534 671"/>
+      </g>
+      <g class="vessels">
+        <path d="M487 271 C473 213 463 158 477 93 C484 61 514 56 525 79 C534 98 514 126 507 153 C497 191 501 229 510 267"/>
+        <path d="M525 280 C541 221 576 179 620 151"/>
+        <path d="M475 275 C449 226 411 193 372 168"/>
+      </g>
     </g>
-    <g id="flowers" clip-path="url(#heartClip)"></g>
-    <g id="vesselsOverlay"></g>
   </svg>
-  <div class="hint">اضغط على القلب 🌸</div>
 </main>
 <script src="script.js"></script>
 </body>
