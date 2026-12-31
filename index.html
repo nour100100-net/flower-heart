@@ -1,44 +1,33 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Flower Heart</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="./style.css">
 </head>
 <body>
-<main class="stage" aria-label="قلب بشري من الزهور">
-  <svg class="heart-svg" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-    <defs>
-      <radialGradient id="deep" cx="46%" cy="43%" r="62%">
-        <stop offset="0" stop-color="#f66f9d"/><stop offset=".48" stop-color="#bd285f"/>
-        <stop offset="1" stop-color="#4d0d29"/>
-      </radialGradient>
-      <radialGradient id="rose"><stop offset="0" stop-color="#fff3f8"/><stop offset=".28" stop-color="#ffb0cc"/><stop offset=".72" stop-color="#e45186"/><stop offset="1" stop-color="#7f123e"/></radialGradient>
-      <radialGradient id="rose2"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#ffd0df"/><stop offset=".7" stop-color="#f06a9b"/><stop offset="1" stop-color="#a51d55"/></radialGradient>
-      <filter id="soft"><feGaussianBlur stdDeviation="2.8"/></filter>
-      <filter id="shadow"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-opacity=".55"/></filter>
-      <clipPath id="heartClip">
-        <path d="M500 882 C462 846 242 681 170 512 C91 326 178 150 354 151 C428 152 477 192 500 253 C523 192 572 152 646 151 C822 150 909 326 830 512 C758 681 538 846 500 882Z"/>
-      </clipPath>
-    </defs>
-    <g class="heartbeat">
-      <path class="base" filter="url(#shadow)" d="M500 882 C462 846 242 681 170 512 C91 326 178 150 354 151 C428 152 477 192 500 253 C523 192 572 152 646 151 C822 150 909 326 830 512 C758 681 538 846 500 882Z"/>
-      <g id="flowers" clip-path="url(#heartClip)"></g>
-      <g class="anatomy-lines">
-        <path d="M500 287 C486 397 484 532 500 710"/>
-        <path d="M273 370 C352 326 427 363 500 429 C573 363 648 326 727 370"/>
-        <path d="M500 428 C450 493 442 581 466 671"/>
-        <path d="M500 428 C550 493 558 581 534 671"/>
-      </g>
-      <g class="vessels">
-        <path d="M487 271 C473 213 463 158 477 93 C484 61 514 56 525 79 C534 98 514 126 507 153 C497 191 501 229 510 267"/>
-        <path d="M525 280 C541 221 576 179 620 151"/>
-        <path d="M475 275 C449 226 411 193 372 168"/>
-      </g>
-    </g>
-  </svg>
-</main>
-<script src="script.js"></script>
+<div class="stage">
+<svg id="heart" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <radialGradient id="heartGlow" cx="50%" cy="42%" r="65%">
+  <stop offset="0" stop-color="#ff8db2"/><stop offset=".55" stop-color="#b92d61"/><stop offset="1" stop-color="#420d26"/>
+ </radialGradient>
+ <radialGradient id="flower"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#ffb7d0"/><stop offset=".7" stop-color="#e44d82"/><stop offset="1" stop-color="#721238"/></radialGradient>
+ <filter id="shadow"><feDropShadow dx="0" dy="18" stdDeviation="24" flood-opacity=".65"/></filter>
+ <clipPath id="clip"><path d="M500 890C450 845 245 690 165 510C85 330 175 145 355 150C430 152 477 195 500 260C523 195 570 152 645 150C825 145 915 330 835 510C755 690 550 845 500 890Z"/></clipPath>
+</defs>
+<g id="pulse">
+ <path class="heart" d="M500 890C450 845 245 690 165 510C85 330 175 145 355 150C430 152 477 195 500 260C523 195 570 152 645 150C825 145 915 330 835 510C755 690 550 845 500 890Z"/>
+ <g id="flowers" clip-path="url(#clip)"></g>
+ <g class="vessels">
+  <path d="M500 270C480 210 465 135 485 72C492 50 514 52 520 73C529 105 503 128 503 160C502 202 515 235 520 270"/>
+  <path d="M530 282C550 225 585 180 635 148"/>
+  <path d="M470 282C448 230 415 192 365 160"/>
+ </g>
+</g>
+</svg>
+</div>
+<script src="./script.js"></script>
 </body>
 </html>
