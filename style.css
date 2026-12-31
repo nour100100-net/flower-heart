@@ -1,1 +1,31 @@
-*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0}body{overflow:hidden;background:#07040a;background:radial-gradient(ellipse at center,#29101d 0,#10070d 48%,#030204 100%)}.stage{width:100%;height:100svh;min-height:100dvh;display:grid;place-items:center;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}.heart-svg{width:min(94vw,94svh,900px);height:auto;max-height:94svh;display:block;overflow:visible}.heartbeat{transform-box:fill-box;transform-origin:center;animation:heartbeat 1.12s cubic-bezier(.36,.07,.19,.97) infinite}.base{fill:url(#deep);stroke:#ff75a5;stroke-width:9}.anatomy-lines path{fill:none;stroke:#ff9bbb;stroke-width:8;stroke-linecap:round;opacity:.42}.vessels path{fill:none;stroke:#a91e56;stroke-width:25;stroke-linecap:round;opacity:.9}.vessels path:first-child{stroke:#df477e}.flower{transform-box:fill-box;transform-origin:center;animation:flowerFloat 3.6s ease-in-out infinite alternate}.petal{fill:url(#rose);stroke:#7d1541;stroke-width:1.2}.petal.alt{fill:url(#rose2)}.center{fill:#ffd46b;stroke:#9a5424;stroke-width:2}.shade{fill:#4e0b2b;opacity:.28}@keyframes heartbeat{0%,100%{transform:scale(1)}8%{transform:scale(1.026)}17%{transform:scale(.998)}28%{transform:scale(1.014)}42%{transform:scale(1)}.flowerFloat{from{transform:rotate(-2deg) scale(.98)}to{transform:rotate(2deg) scale(1.02)}}@media(max-width:576px){.heart-svg{width:min(99vw,calc(100svh - 8px));max-height:calc(100svh - 8px)}}@media(max-width:360px){.heart-svg{width:100vw;max-height:100svh}}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0}
+body{overflow:hidden;background:radial-gradient(ellipse at center,#29101d 0,#10070d 48%,#030204 100%)}
+.stage{width:100%;height:100svh;min-height:100dvh;display:grid;place-items:center;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.heart-svg{width:min(94vw,94svh,900px);height:auto;max-height:94svh;display:block;overflow:visible}
+.heartbeat{transform-box:fill-box;transform-origin:center;animation:heartbeat 1.12s cubic-bezier(.36,.07,.19,.97) infinite}
+.base{fill:url(#deep);stroke:#ff75a5;stroke-width:9}
+.anatomy-lines path{fill:none;stroke:#ff9bbb;stroke-width:8;stroke-linecap:round;opacity:.42}
+.vessels path{fill:none;stroke:#a91e56;stroke-width:25;stroke-linecap:round;opacity:.9}
+.vessels path:first-child{stroke:#df477e}
+.flower{transform-box:fill-box;transform-origin:center;animation:flowerFloat 3.6s ease-in-out infinite alternate}
+.petal{fill:url(#rose);stroke:#7d1541;stroke-width:1.2}
+.petal.alt{fill:url(#rose2)}
+.center{fill:#ffd46b;stroke:#9a5424;stroke-width:2}
+@keyframes heartbeat{
+  0%,100%{transform:scale(1)}
+  8%{transform:scale(1.026)}
+  17%{transform:scale(.998)}
+  28%{transform:scale(1.014)}
+  42%{transform:scale(1)}
+}
+@keyframes flowerFloat{
+  from{transform:rotate(-2deg) scale(.98)}
+  to{transform:rotate(2deg) scale(1.02)}
+}
+@media(max-width:576px){
+ .heart-svg{width:min(99vw,calc(100svh - 8px));max-height:calc(100svh - 8px)}
+}
+@media(max-width:360px){
+ .heart-svg{width:100vw;max-height:100svh}
+}
