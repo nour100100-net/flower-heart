@@ -1,18 +1,33 @@
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%}
-body{overflow:hidden;background:#050207}
-.scene{width:100%;height:100%;min-height:100dvh;display:grid;place-items:center;padding:12px;background:radial-gradient(circle at 50% 48%,#351321,#13070e 48%,#020103)}
-.heart-wrap{width:min(88vw,72vh,520px);aspect-ratio:1;display:grid;place-items:center}
-.heart{position:relative;width:86%;height:86%;transform:rotate(-45deg);border-radius:14% 0 14% 14%;background:radial-gradient(ellipse at 32% 28%,#ff9dbc 0 7%,transparent 30%),radial-gradient(ellipse at 65% 35%,#d94376 0 12%,transparent 34%),radial-gradient(ellipse at 50% 70%,#9f1d50 0 20%,#64102f 65%,#370a20);box-shadow:inset 15px 18px 28px #ff9abb55,inset -24px -30px 35px #18030e,0 25px 50px #ff2d7a35;animation:beat 1.15s ease-in-out infinite}
-.heart:before,.heart:after{content:"";position:absolute;width:100%;height:100%;border-radius:50%;background:inherit}
-.heart:before{top:-50%}.heart:after{left:50%}
-.texture{position:absolute;inset:8%;z-index:1;border-radius:40%;opacity:.5;background:repeating-radial-gradient(ellipse at 40% 40%,transparent 0 10px,#ff8bab18 11px 13px,transparent 14px 25px);mix-blend-mode:screen}
-.groove{position:absolute;z-index:3;width:38%;height:4%;border-radius:50%;border-top:5px solid #5b0c2caa;filter:blur(1px)}
-.a{left:17%;top:42%;transform:rotate(-18deg)}.b{right:11%;top:50%;transform:rotate(22deg)}
-.vessel{position:absolute;z-index:5;height:10%;width:5%;border-radius:50%;background:linear-gradient(90deg,#7c123b,#e95786,#7c123b);box-shadow:0 2px 10px #260313}
-.v1{top:-18%;left:49%;height:35%;width:6%;transform:rotate(-8deg)}.v2{top:-4%;left:30%;height:24%;transform:rotate(-48deg)}.v3{top:0;right:20%;height:25%;transform:rotate(42deg)}
-.highlight{position:absolute;z-index:10;left:18%;top:25%;width:35%;height:22%;border-radius:50%;background:radial-gradient(ellipse,#ffd7e4aa,transparent 68%);filter:blur(10px)}
-@keyframes beat{0%,100%{transform:rotate(-45deg) scale(1)}9%{transform:rotate(-45deg) scale(1.045)}17%{transform:rotate(-45deg) scale(.995)}29%{transform:rotate(-45deg) scale(1.025)}45%{transform:rotate(-45deg) scale(1)}}
-@media(max-width:576px){.scene{padding:8px}.heart-wrap{width:min(88vw,70vh,420px)}}
-@media(max-width:360px){.heart-wrap{width:84vw}}
-@media(min-width:577px){.heart-wrap{width:min(72vh,520px)}}
+html,body{margin:0;width:100%;height:100%;background:#050207}
+body{overflow:hidden}
+.scene{width:100%;height:100%;min-height:100dvh;display:grid;place-items:center;padding:clamp(8px,3vw,24px);background:radial-gradient(circle at 50% 45%,#35131f 0,#12070d 52%,#020103 100%)}
+.heart-wrap{width:min(94vw,78vh,560px);max-height:94dvh;display:grid;place-items:center}
+.heart-svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 24px 28px #000b)}
+.ground-shadow{fill:#050106;opacity:.75;filter:url(#shadow)}
+.body{fill:url(#flesh);stroke:#430b1b;stroke-width:7;stroke-linejoin:round}
+.right-chamber{fill:url(#rightFlesh);opacity:.92}
+.left-chamber{fill:url(#leftFlesh);opacity:.92}
+.apex{fill:#65152d;opacity:.72}
+.septum{fill:#7d1c35;opacity:.68}
+.atrium-line,.muscle-line{fill:none;stroke:#5c1028;stroke-width:9;stroke-linecap:round;opacity:.62}
+.muscle-line{stroke-width:7;opacity:.55}
+.coronary path{fill:none;stroke:#ef536d;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;opacity:.92;filter:url(#soft)}
+.coronary path:not(.branch){stroke:#9c1839}
+.coronary .branch{stroke:#e34b68;stroke-width:6}
+.vessels path{fill:none;stroke:url(#vessel);stroke-width:31;stroke-linecap:round;stroke-linejoin:round;filter:url(#soft)}
+.vessels path:nth-child(1){stroke-width:38}
+.vessels path:nth-child(2){stroke-width:27}
+.vessels path:nth-child(3){stroke-width:25}
+.vessels path:nth-child(4){stroke-width:23}
+.vein path{fill:none;stroke:#5e1933;stroke-width:14;stroke-linecap:round;opacity:.85}
+.valve{fill:none;stroke:#f08b99;stroke-width:8;stroke-linecap:round;opacity:.75}
+.wet-highlight{fill:#ffdce3;opacity:.18;filter:url(#soft)}
+.wet-highlight.small{opacity:.13}
+.pulse-lines{fill:none;stroke:#ff8c9f;stroke-width:4;stroke-linecap:round;opacity:.18;animation:glow 1.15s ease-in-out infinite}
+.heart-body{transform-origin:350px 430px;animation:beat 1.15s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}10%{transform:scale(1.035)}18%{transform:scale(.995)}30%{transform:scale(1.018)}46%{transform:scale(1)}}
+@keyframes glow{0%,100%{opacity:.12}10%{opacity:.4}18%{opacity:.1}30%{opacity:.3}46%{opacity:.12}}
+@media(max-width:420px){.scene{padding:4px}.heart-wrap{width:94vw}}
+@media(min-width:421px) and (max-width:700px){.heart-wrap{width:min(91vw,76vh)}}
+@media(min-width:701px){.heart-wrap{width:min(72vh,560px)}}
