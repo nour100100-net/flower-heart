@@ -1,15 +1,80 @@
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;background:#080309}
-body{overflow:hidden}
-.stage{width:100%;height:100%;min-height:100dvh;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 50%,#321323 0,#10070d 55%,#030204 100%)}
-#heart{width:min(96vw,96vh,920px);height:min(96vw,96vh,920px);display:block;overflow:visible}
-.heart{fill:url(#heartGlow);stroke:#ff6f9f;stroke-width:9;filter:url(#shadow)}
-#pulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.1s ease-in-out infinite}
-.flower{transform-box:fill-box;transform-origin:center;animation:float 3.5s ease-in-out infinite alternate}
-.petal{fill:url(#flower);stroke:#74143e;stroke-width:1.2}
-.core{fill:#ffd36a;stroke:#8b4b22;stroke-width:2}
-.vessels path{fill:none;stroke:#c52b62;stroke-width:24;stroke-linecap:round;opacity:.95}
-@keyframes pulse{0%,100%{transform:scale(1)}10%{transform:scale(1.035)}20%{transform:scale(.997)}30%{transform:scale(1.018)}45%{transform:scale(1)}}
-@keyframes float{from{transform:rotate(-2deg) scale(.96)}to{transform:rotate(2deg) scale(1.04)}}
-@media(max-width:576px){#heart{width:100vw;height:100vw;max-width:100vw;max-height:100dvh}}
-@media(max-width:380px){#heart{width:100vw;height:100vw}}
+html,body{margin:0;width:100%;height:100%}
+body{overflow:hidden;background:#090308}
+.scene{
+ width:100%;height:100%;min-height:100dvh;
+ display:flex;align-items:center;justify-content:center;
+ background:radial-gradient(circle at 50% 45%,#351222 0%,#160811 48%,#050205 100%);
+}
+.heart{
+ position:relative;
+ width:min(88vw,88vh,720px);
+ aspect-ratio:1;
+ transform:rotate(-45deg);
+ animation:beat 1.15s ease-in-out infinite;
+ filter:drop-shadow(0 20px 30px rgba(255,30,110,.28));
+}
+.heart:before,.heart:after{
+ content:"";position:absolute;
+ width:100%;height:100%;border-radius:50%;
+ background:inherit;
+}
+.heart:before{top:-50%;left:0}
+.heart:after{top:0;left:50%}
+.flower{
+ --s:1;
+ position:absolute;
+ z-index:2;
+ width:clamp(22px,4.5vw,42px);
+ aspect-ratio:1;
+ transform:translate(-50%,-50%) rotate(45deg) scale(var(--s));
+}
+.flower:before{
+ content:"";
+ position:absolute;inset:17%;
+ border-radius:50%;
+ background:#ffd76e;
+ box-shadow:0 0 7px #ff9bba;
+ z-index:3;
+}
+.flower:after{
+ content:"";
+ position:absolute;inset:0;
+ border-radius:50%;
+ background:
+ radial-gradient(ellipse at 50% 8%,#fff0f6 0 16%,#f47ba7 38%,transparent 40%),
+ radial-gradient(ellipse at 92% 50%,#fff0f6 0 16%,#e84e87 38%,transparent 40%),
+ radial-gradient(ellipse at 50% 92%,#ffd1e1 0 16%,#d93672 38%,transparent 40%),
+ radial-gradient(ellipse at 8% 50%,#fff0f6 0 16%,#ec5b91 38%,transparent 40%);
+ filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));
+}
+.f1{left:50%;top:8%}.f2{left:34%;top:12%}.f3{left:66%;top:12%}
+.f4{left:24%;top:20%}.f5{left:50%;top:20%}.f6{left:76%;top:20%}
+.f7{left:16%;top:31%}.f8{left:34%;top:30%}.f9{left:50%;top:31%}.f10{left:66%;top:30%}.f11{left:84%;top:31%}
+.f12{left:12%;top:43%}.f13{left:27%;top:41%}.f14{left:42%;top:42%}.f15{left:58%;top:42%}.f16{left:73%;top:41%}.f17{left:88%;top:43%}
+.f18{left:14%;top:55%}.f19{left:30%;top:53%}.f20{left:45%;top:54%}.f21{left:55%;top:54%}.f22{left:70%;top:53%}.f23{left:86%;top:55%}
+.f24{left:19%;top:67%}.f25{left:34%;top:65%}.f26{left:50%;top:66%}.f27{left:66%;top:65%}.f28{left:81%;top:67%}
+.f29{left:25%;top:77%}.f30{left:40%;top:75%}.f31{left:50%;top:77%}.f32{left:60%;top:75%}.f33{left:75%;top:77%}
+.f34{left:32%;top:86%}.f35{left:50%;top:86%}.f36{left:68%;top:86%}
+.f37{left:42%;top:94%}.f38{left:58%;top:94%}
+.f39{left:39%;top:23%}.f40{left:61%;top:23%}.f41{left:21%;top:37%}.f42{left:79%;top:37%}
+.f43{left:36%;top:48%}.f44{left:64%;top:48%}.f45{left:22%;top:61%}.f46{left:78%;top:61%}
+.f47{left:42%;top:61%}.f48{left:58%;top:61%}.f49{left:40%;top:70%}.f50{left:60%;top:70%}
+.f51{left:37%;top:80%}.f52{left:63%;top:80%}.f53{left:45%;top:33%}.f54{left:55%;top:33%}
+.f55{left:31%;top:25%}.f56{left:69%;top:25%}.f57{left:28%;top:48%}.f58{left:72%;top:48%}
+.f59{left:35%;top:58%}.f60{left:65%;top:58%}
+@keyframes beat{
+ 0%,100%{transform:rotate(-45deg) scale(1)}
+ 10%{transform:rotate(-45deg) scale(1.045)}
+ 18%{transform:rotate(-45deg) scale(.995)}
+ 30%{transform:rotate(-45deg) scale(1.025)}
+ 45%{transform:rotate(-45deg) scale(1)}
+}
+@media(max-width:576px){
+ .heart{width:min(94vw,94vh)}
+ .flower{width:clamp(18px,5vw,30px)}
+}
+@media(max-width:360px){
+ .heart{width:96vw}
+ .flower{width:20px}
+}
